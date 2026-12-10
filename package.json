@@ -1,0 +1,14 @@
+{
+  "name": "muscle-recovery-template2",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local mirror of musclerecovery.com with static frontend assets and form API",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "mirror": "node mirror.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

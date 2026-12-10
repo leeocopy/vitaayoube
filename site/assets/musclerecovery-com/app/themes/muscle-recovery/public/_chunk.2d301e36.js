@@ -1,0 +1,1 @@
+import{e as t}from"./_chunk.0446e2f1.js";import{S as o,N as r,A as i}from"./_chunk.71c3dbd8.js";function c(){const e=t('[data-component="plans-slider"]');if(!e)return;const n=t("[data-swiper-prev]",e),a=t("[data-swiper-next]",e);new o(e,{modules:[r,i],spaceBetween:16,slidesPerView:1.1,navigation:{prevEl:n,nextEl:a}})}export{c as run};

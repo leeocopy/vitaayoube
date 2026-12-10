@@ -1,0 +1,169 @@
+/* Centre Dentaire VITA — brand color overlay (keeps layout) */
+:root {
+  --vita-teal: #0b4151;
+  --vita-teal-deep: #062f3a;
+  --vita-cyan: #00aeef;
+  --vita-cyan-soft: #5fd0f5;
+  --vita-cyan-mist: #d6f3fc;
+  --vita-teal-mist: #c8e8ef;
+  --vita-ink: #0b4151;
+  --vita-muted: #4a6b75;
+}
+
+html body {
+  --tw-ring-color: rgb(0 174 239 / 0.45);
+  color: var(--vita-ink);
+}
+
+body .text-gray-900,
+body .text-slate-900,
+body .text-neutral-900,
+body .text-primary {
+  color: var(--vita-ink) !important;
+}
+
+a:hover {
+  color: var(--vita-cyan);
+}
+
+/* CTAs / buttons → cyan */
+body .bg-gradient-button-cta,
+body [class*="bg-gradient-button-cta"] {
+  background-image: linear-gradient(
+    var(--tpx-gradient-angle, 90deg),
+    #0b4151 0%,
+    #00aeef 100%
+  ) !important;
+}
+
+body .bg-gradient-button-accent {
+  background-image: linear-gradient(90deg, #ffffff 45%, #d6f3fc 100%) !important;
+}
+
+body button[type="submit"],
+body .cta-button,
+body [data-component="cta-button"] {
+  background-color: var(--vita-cyan) !important;
+  border-color: var(--vita-cyan) !important;
+  color: #fff !important;
+}
+
+body button[type="submit"]:hover,
+body [data-component="cta-button"]:hover {
+  background-color: #0095ce !important;
+}
+
+/* Section blues → teal */
+body .bg-gradient-blue-down {
+  background-image: linear-gradient(
+    180deg,
+    rgba(11, 65, 81, 0.55) 0%,
+    rgba(11, 65, 81, 0) 100%
+  ) !important;
+}
+
+body .bg-gradient-blue-up {
+  background-image: linear-gradient(
+    0deg,
+    rgba(0, 174, 239, 0.35) 0%,
+    rgba(0, 174, 239, 0) 100%
+  ) !important;
+}
+
+body [class*="bg-\[\#eb692c\]"],
+body [class*="bg-\[\#1840a5\]"],
+body [class*="bg-\[\#101541"] {
+  background-color: var(--vita-teal) !important;
+}
+
+body [class*="text-\[\#eb692c\]"],
+body [class*="text-\[\#1840a5\]"] {
+  color: var(--vita-cyan) !important;
+}
+
+body [class*="border-\[\#eb692c\]"] {
+  border-color: var(--vita-cyan) !important;
+}
+
+body [class*="from-\[\#101541"],
+body [class*="to-\[\#1840a5"] {
+  --tw-gradient-from: var(--vita-teal-deep) !important;
+  --tw-gradient-to: var(--vita-teal) !important;
+}
+
+/* Testimonial cards: pink / lime / peach → VITA mist */
+body [class*="FADCDC"],
+body .bg-\[\#FADCDC\] {
+  background-color: #d6f3fc !important;
+}
+body [class*="350707"],
+body .text-\[\#350707\] {
+  color: #0b4151 !important;
+}
+
+body [class*="CAEEAA"],
+body .bg-\[\#CAEEAA\] {
+  background-color: #c8e8ef !important;
+}
+body [class*="1C3208"],
+body .text-\[\#1C3208\] {
+  color: #0b4151 !important;
+}
+
+body [class*="F5C398"],
+body .bg-\[\#F5C398\] {
+  background-color: #b8e6f5 !important;
+}
+body [class*="230C2D"],
+body .text-\[\#230C2D\] {
+  color: #0b4151 !important;
+}
+
+/* Accents */
+body .text-sky-400,
+body .text-cyan-400,
+body .text-blue-400 {
+  color: var(--vita-cyan) !important;
+}
+
+/* Logo */
+img[src*="muscle-recovery-logo"],
+img[src*="vita-logo"],
+header img[src*="logo"],
+.site-logo img,
+[class*="logo"] img {
+  object-fit: contain !important;
+  max-height: 3.5rem;
+  width: auto;
+}
+
+/* Keep quote SVG / icons on brand */
+body .text-accent {
+  color: var(--vita-cyan) !important;
+}
+
+
+/* Hero — gradient #099EC8 + dentist illustration */
+#about.bg-primary-light,
+[data-vita-hero="1"],
+body .bg-primary-light {
+  background-color: #099EC8 !important;
+  background-image: linear-gradient(135deg, #066a8a 0%, #099EC8 48%, #5fd0f5 100%) !important;
+}
+[data-vita-hero="1"] .mix-blend-multiply {
+  mix-blend-mode: normal !important;
+}
+[data-vita-hero="1"] 
+
+/* Hero dental chair sketch (transparent PNG) */
+[data-vita-hero="1"] img[src*="vita-dentist-hero"],
+img[src*="vita-dentist-hero"] {
+  opacity: 1 !important;
+  transform: none !important;
+  visibility: visible !important;
+  object-fit: contain !important;
+  max-height: 82vh;
+  width: auto;
+  margin-left: auto;
+  filter: drop-shadow(0 14px 28px rgba(6, 47, 58, 0.22));
+}

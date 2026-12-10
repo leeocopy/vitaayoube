@@ -1,0 +1,13 @@
+[
+  {
+    "id": "mxg2vn0lajznlh",
+    "receivedAt": "2026-12-09T12:02:01.413Z",
+    "form": "hubspot-contact-form",
+    "page": "/",
+    "fields": {
+      "firstname": "Test",
+      "email": "a@b.com"
+    },
+    "ip": "::1"
+  }
+]
