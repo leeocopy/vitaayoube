@@ -28,6 +28,8 @@ const MIME = {
   ".webmanifest": "application/manifest+json",
   ".txt": "text/plain; charset=utf-8",
   ".xml": "application/xml; charset=utf-8",
+  ".mp4": "video/mp4",
+  ".webm": "video/webm",
 };
 
 function ensureData() {
@@ -166,9 +168,32 @@ const server = http.createServer(async (req, res) => {
 
     const ext = path.extname(filePath).toLowerCase();
     const type = MIME[ext] || "application/octet-stream";
+    const stat = fs.statSync(filePath);
+    const total = stat.size;
+    const range = req.headers.range;
+
+    if (range && (ext === ".mp4" || ext === ".webm")) {
+      const m = /^bytes=(\d*)-(\d*)$/.exec(range);
+      if (m) {
+        const start = m[1] ? parseInt(m[1], 10) : 0;
+        const end = m[2] ? Math.min(parseInt(m[2], 10), total - 1) : total - 1;
+        res.writeHead(206, {
+          "Content-Range": `bytes ${start}-${end}/${total}`,
+          "Accept-Ranges": "bytes",
+          "Content-Length": end - start + 1,
+          "Content-Type": type,
+          "Cache-Control": "public, max-age=86400",
+        });
+        if (req.method === "HEAD") return res.end();
+        return fs.createReadStream(filePath, { start, end }).pipe(res);
+      }
+    }
+
     const data = fs.readFileSync(filePath);
     res.writeHead(200, {
       "Content-Type": type,
+      "Content-Length": total,
+      "Accept-Ranges": "bytes",
       "Cache-Control": ext === ".html" ? "no-cache" : "public, max-age=86400",
     });
     if (req.method === "HEAD") return res.end();
