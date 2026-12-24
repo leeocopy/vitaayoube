@@ -918,14 +918,17 @@ body {
   display: block;
 }
 
-/* Hero Radial Gradient Background Effect (light blue from VITA logo) */
+/* Hero Sharp Real Clinic Photo + Bottom-Up Light Blue Gradient */
 .hrh-stage {
-  background: radial-gradient(
-    125% 125% at 50% 10%,
-    #ffffff 40%,
-    #5fd0f5 78%,
-    #00aeef 100%
-  ) !important;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.08) 46%,
+      rgba(95, 208, 245, 0.65) 82%,
+      #5fd0f5 100%
+    ),
+    url("/brand/vita-hero-bg.jpg") center center / cover no-repeat !important;
   color: #0b4151 !important;
 }
 
@@ -1522,14 +1525,10 @@ body {
   to { transform: translate3d(0, 22px, 0); }
 }
 
-.dh-wave-tide {
-  animation: dh-wave-tide 7s ease-in-out infinite alternate;
-  will-change: transform;
-}
-
+.dh-wave-tide,
 .dh-wave-tide--slow {
-  animation-duration: 9s;
-  animation-delay: -3s;
+  animation: none;
+  will-change: auto;
 }
 
 .vita-intro-grid {
@@ -1546,8 +1545,8 @@ body {
 
 @media (min-width: 900px) {
   .vita-intro-grid {
-    grid-template-columns: 1.05fr 1.08fr;
-    gap: 64px;
+    grid-template-columns: 1.25fr 0.95fr;
+    gap: 56px;
     align-items: start;
   }
 
@@ -1581,9 +1580,9 @@ body {
 
 .vita-intro-title {
   margin: 0;
-  font-size: clamp(42px, 5.6vw, 88px);
+  font-size: clamp(36px, 4.3vw, 66px);
   font-weight: 900;
-  line-height: 1.0;
+  line-height: 1.02;
   letter-spacing: -0.02em;
   text-transform: uppercase;
   color: #0b4151;
@@ -1784,7 +1783,7 @@ body {
 
 .vita-burn-runway {
   width: 100%;
-  height: calc(135vh * 3);
+  height: calc(105vh * 3);
 }
 
 .vita-burn-stage {
@@ -1987,7 +1986,7 @@ body {
 
 .vita-zp-runway {
   position: relative;
-  height: 260vh;
+  height: 195vh;
   width: 100%;
 }
 
@@ -2026,12 +2025,12 @@ body {
   display: block;
 }
 
-.vita-zp-layer--1 .vita-zp-box { top: -30vh; left: 5vw; width: 35vw; height: 30vh; }
-.vita-zp-layer--2 .vita-zp-box { top: -10vh; left: -25vw; width: 20vw; height: 45vh; }
-.vita-zp-layer--3 .vita-zp-box { left: 27.5vw; width: 25vw; height: 25vh; }
-.vita-zp-layer--4 .vita-zp-box { top: 27.5vh; left: 5vw; width: 20vw; height: 25vh; }
-.vita-zp-layer--5 .vita-zp-box { top: 27.5vh; left: -22.5vw; width: 30vw; height: 25vh; }
-.vita-zp-layer--6 .vita-zp-box { top: 22.5vh; left: 25vw; width: 15vw; height: 15vh; }
+.vita-zp-layer--1 .vita-zp-box { top: -29vh; left: 5vw; width: 34vw; height: 27vh; }
+.vita-zp-layer--2 .vita-zp-box { top: -11vh; left: -25vw; width: 20vw; height: 42vh; }
+.vita-zp-layer--3 .vita-zp-box { top: -2vh; left: 27.5vw; width: 24vw; height: 24vh; }
+.vita-zp-layer--4 .vita-zp-box { top: 23vh; left: 5vw; width: 20vw; height: 22vh; }
+.vita-zp-layer--5 .vita-zp-box { top: 23vh; left: -22.5vw; width: 29vw; height: 22vh; }
+.vita-zp-layer--6 .vita-zp-box { top: 20vh; left: 25vw; width: 15vw; height: 15vh; }
 
 @media (max-width: 767px) {
   .vita-zp-box { width: 42vw; height: 22vh; }
@@ -2069,9 +2068,13 @@ body {
   }
 }
 
-/* Keep navbar pill readable over the white top of the hero radial gradient */
-.vita-navbar .vita-navbar_pill {
-  background: rgba(11, 65, 81, 0.85);
+/* Keep navbar pill readable & GPU-light (no per-frame fixed backdrop-blur) */
+.vita-navbar .vita-navbar_pill,
+.vita-navbar.is-scrolled .vita-navbar_pill,
+.vita-navbar.is-open .vita-navbar_pill {
+  background: rgba(11, 65, 81, 0.95) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
 }
 
 /* =========================================================
@@ -2086,7 +2089,7 @@ body {
 .vita-praticien-track {
   position: relative;
   width: 100%;
-  height: 240vh;
+  height: 185vh;
 }
 
 .vita-praticien-stage {
@@ -2373,4 +2376,933 @@ body {
   .vita-shutter-slice {
     display: none !important;
   }
+}
+
+/* =========================================================
+   Navbar Call + WhatsApp Buttons & Hero Reservation Bar
+   ========================================================= */
+.vita-nav-btn-primary {
+  gap: 6px;
+}
+
+.vita-nav-btn-call {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 15px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  color: #ffffff !important;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.vita-nav-btn-call:hover {
+  background: rgba(255, 255, 255, 0.24);
+  transform: translateY(-1px);
+}
+
+.vita-nav-phone-short {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .vita-nav-phone-full {
+    display: none;
+  }
+  .vita-nav-phone-short {
+    display: inline;
+  }
+  .vita-nav-btn-call {
+    padding: 8px 11px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .vita-nav-btn-menu span:first-child {
+    display: none;
+  }
+  .vita-nav-btn-menu {
+    padding: 8px 10px;
+  }
+}
+
+/* Single-line centered CENTRE VITA hero block + large buttons */
+.hrh-stage .hrh-line,
+.hrh-stage .hrh-port {
+  display: none !important;
+}
+
+.hrh-stage .hrh-count {
+  position: absolute !important;
+  left: clamp(20px, 5vw, 80px) !important;
+  right: clamp(20px, 5vw, 80px) !important;
+  top: 47% !important;
+  transform: translateY(-50%) !important;
+  width: auto;
+  max-width: 1120px;
+  white-space: normal !important;
+  text-transform: none !important;
+  pointer-events: auto;
+  z-index: 6 !important;
+}
+
+.vita-hero-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 14px;
+  max-width: 100%;
+  transform: none;
+}
+
+.vita-hero-title {
+  margin: 0;
+  font-size: clamp(50px, 10.2vw, 152px);
+  font-weight: 900;
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #0b4151;
+  text-shadow: 0 4px 24px rgba(255, 255, 255, 0.9), 0 1px 4px rgba(255, 255, 255, 0.95);
+}
+
+.vita-hero-bio {
+  margin: 0;
+  max-width: 580px;
+  font-size: clamp(15px, 1.3vw, 19px);
+  font-weight: 600;
+  line-height: 1.5;
+  color: #0b4151;
+  text-shadow: 0 2px 14px rgba(255, 255, 255, 0.95);
+}
+
+.vita-hero-dr {
+  display: block;
+  margin-top: -2px;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #0b4151;
+  text-shadow: 0 1px 10px rgba(255, 255, 255, 0.95);
+}
+
+.vita-hero-cta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  margin-top: 6px;
+  pointer-events: auto;
+}
+
+.vita-hero-wa,
+.vita-hero-call {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 15px 28px;
+  border-radius: 9999px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vita-hero-hours {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(11, 65, 81, 0.16);
+  color: #0b4151;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .hrh-stage .hrh-count {
+    top: 44% !important;
+  }
+  .vita-hero-stack {
+    gap: 11px;
+  }
+  .vita-hero-wa,
+  .vita-hero-call {
+    padding: 13px 22px;
+    font-size: 15px;
+  }
+}
+
+.hrh-stage .hrh-foot {
+  bottom: 168px !important;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+@media (min-width: 768px) {
+  .hrh-stage .hrh-foot {
+    bottom: 124px !important;
+  }
+}
+
+.vita-hero-wa {
+  background: #15803d;
+  color: #ffffff !important;
+  box-shadow: 0 10px 24px -6px rgba(21, 128, 61, 0.45);
+}
+
+.vita-hero-call {
+  background: #0b4151;
+  color: #ffffff !important;
+  box-shadow: 0 10px 24px -6px rgba(11, 65, 81, 0.45);
+}
+
+.vita-hero-wa:hover,
+.vita-hero-call:hover {
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+   Section 8: Interactive Symptoms Selector (VITA style)
+   ========================================================= */
+.vita-symptoms-section {
+  background: #f3fbfe;
+  padding: 88px 20px;
+  color: #0b4151;
+}
+
+@media (min-width: 768px) {
+  .vita-symptoms-section {
+    padding: 112px 40px;
+  }
+}
+
+.vita-symptoms-inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.vita-symptoms-head {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 760px;
+}
+
+.vita-symptoms-title {
+  margin: 0;
+  font-size: clamp(32px, 4.2vw, 60px);
+  font-weight: 900;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #0b4151;
+}
+
+.vita-symptoms-sub {
+  margin: 0;
+  font-size: clamp(16px, 1.25vw, 19px);
+  line-height: 1.6;
+  color: #164857;
+}
+
+.vita-symptoms-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.vita-sym-chip {
+  appearance: none;
+  border: 1px solid rgba(11, 65, 81, 0.22);
+  background: #ffffff;
+  color: #0b4151;
+  border-radius: 9999px;
+  padding: 11px 20px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.vita-sym-chip:hover {
+  border-color: #0b4151;
+  transform: translateY(-1px);
+}
+
+.vita-sym-chip.is-active {
+  background: #0b4151;
+  border-color: #0b4151;
+  color: #ffffff;
+}
+
+.vita-symptoms-panel {
+  background: #ffffff;
+  border: 1px solid rgba(11, 65, 81, 0.12);
+  border-radius: 24px;
+  padding: 28px 24px;
+  box-shadow: 0 20px 48px -20px rgba(11, 65, 81, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+@media (min-width: 860px) {
+  .vita-symptoms-panel {
+    padding: 36px 40px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+  }
+}
+
+.vita-sym-content {
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vita-sym-panel-title {
+  margin: 0;
+  font-size: clamp(22px, 2.2vw, 30px);
+  font-weight: 800;
+  color: #0b4151;
+}
+
+.vita-sym-panel-desc {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.65;
+  color: #164857;
+}
+
+.vita-sym-panel-note {
+  margin: 4px 0 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #0076a8;
+}
+
+.vita-sym-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   Section 10: FAQ Accordion "Avant votre venue" (VITA style)
+   ========================================================= */
+.vita-faq-section {
+  background: #ffffff;
+  padding: 88px 20px;
+  color: #0b4151;
+}
+
+@media (min-width: 768px) {
+  .vita-faq-section {
+    padding: 112px 40px;
+  }
+}
+
+.vita-faq-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.vita-faq-head {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.vita-faq-title {
+  margin: 0;
+  font-size: clamp(32px, 4.2vw, 58px);
+  font-weight: 900;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #0b4151;
+}
+
+.vita-faq-sub {
+  margin: 0;
+  font-size: clamp(16px, 1.2vw, 19px);
+  line-height: 1.6;
+  color: #164857;
+}
+
+.vita-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.vita-faq-item {
+  border: 1px solid rgba(11, 65, 81, 0.14);
+  border-radius: 18px;
+  background: #f8fdff;
+  padding: 18px 22px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.vita-faq-item[open] {
+  border-color: #0076a8;
+  background: #ffffff;
+}
+
+.vita-faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: clamp(16px, 1.3vw, 20px);
+  font-weight: 700;
+  color: #0b4151;
+}
+
+.vita-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.vita-faq-item summary::after {
+  content: "+";
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1;
+  color: #0076a8;
+  flex-shrink: 0;
+}
+
+.vita-faq-item[open] summary::after {
+  content: "−";
+}
+
+.vita-faq-item p {
+  margin: 12px 0 0;
+  font-size: 16px;
+  line-height: 1.65;
+  color: #164857;
+}
+
+/* =========================================================
+   Section 11: Final CTA Band "Parlons de votre sourire"
+   ========================================================= */
+.vita-ctaband-section {
+  background: #0b4151;
+  color: #ffffff;
+  padding: 72px 20px;
+}
+
+@media (min-width: 768px) {
+  .vita-ctaband-section {
+    padding: 88px 40px;
+  }
+}
+
+.vita-ctaband-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+@media (min-width: 900px) {
+  .vita-ctaband-inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 48px;
+  }
+}
+
+.vita-ctaband-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 640px;
+}
+
+.vita-ctaband-title {
+  margin: 0;
+  font-size: clamp(30px, 4vw, 56px);
+  font-weight: 900;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.vita-ctaband-desc {
+  margin: 0;
+  font-size: clamp(16px, 1.25vw, 19px);
+  line-height: 1.6;
+  color: #d6f3fc;
+}
+
+.vita-ctaband-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.vita-ctaband-call {
+  background: #ffffff !important;
+  color: #0b4151 !important;
+}
+
+.vita-ctaband-actions .vita-sticky-wa,
+.vita-sym-actions .vita-sticky-wa {
+  background: #15803d !important;
+  color: #ffffff !important;
+}
+
+/* =========================================================
+   Google Reviews Badges in #testimonials
+   ========================================================= */
+.vita-google-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 1px solid rgba(11, 65, 81, 0.16);
+  box-shadow: 0 12px 28px -14px rgba(11, 65, 81, 0.22);
+  text-decoration: none;
+  color: #0b4151 !important;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.vita-google-summary:hover {
+  transform: translateY(-2px);
+  border-color: #0076a8;
+}
+
+.vita-g-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  background: #f8fafc;
+  flex-shrink: 0;
+}
+
+.vita-g-meta {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  line-height: 1.25;
+}
+
+.vita-g-meta strong {
+  font-size: 16px;
+  font-weight: 800;
+  color: #0b4151;
+}
+
+.vita-g-meta > span {
+  font-size: 13px;
+  font-weight: 600;
+  color: #164857;
+}
+
+.vita-g-gold {
+  color: #f59e0b;
+  letter-spacing: 1px;
+}
+
+.vita-g-card-badge {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  background: #ffffff;
+  box-shadow: 0 6px 16px -6px rgba(11, 65, 81, 0.28);
+}
+
+@media (min-width: 768px) {
+  .vita-g-card-badge {
+    top: 28px;
+    right: 28px;
+    width: 42px;
+    height: 42px;
+  }
+}
+
+.vita-g-stars {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.72);
+  font-size: 13px;
+  font-weight: 700;
+  color: #0b4151;
+}
+
+/* =========================================================
+   Instagram Reels & Stories Carousel (#instagram)
+   ========================================================= */
+.vita-ig-section {
+  background: #f8fafc;
+  padding: 88px 0;
+  color: #0b4151;
+  overflow-x: clip;
+}
+
+@media (min-width: 768px) {
+  .vita-ig-section {
+    padding: 112px 0;
+  }
+}
+
+.vita-ig-inner {
+  width: 100%;
+  max-width: none;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.vita-ig-head,
+.vita-ig-hint {
+  width: 100%;
+  max-width: 1360px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+@media (min-width: 768px) {
+  .vita-ig-head,
+  .vita-ig-hint {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+}
+
+.vita-ig-head {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+@media (min-width: 860px) {
+  .vita-ig-head {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+  }
+}
+
+.vita-ig-title {
+  margin: 0;
+  font-size: clamp(32px, 4.2vw, 58px);
+  font-weight: 900;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #0b4151;
+}
+
+.vita-ig-head-right {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media (min-width: 860px) {
+  .vita-ig-head-right {
+    align-items: flex-end;
+  }
+}
+
+.vita-ig-sub {
+  margin: 0;
+  font-size: 16px;
+  color: #164857;
+}
+
+.vita-ig-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.vita-ig-profile-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 1px solid rgba(11, 65, 81, 0.14);
+  box-shadow: 0 8px 20px -12px rgba(11, 65, 81, 0.25);
+  color: #0b4151 !important;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.vita-ig-profile-btn:hover {
+  transform: translateY(-2px);
+  border-color: #dd2a7b;
+}
+
+.vita-ig-arrows {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.vita-ig-arrow {
+  width: 42px;
+  height: 42px;
+  border-radius: 9999px;
+  border: 1px solid rgba(11, 65, 81, 0.18);
+  background: #ffffff;
+  color: #0b4151;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.vita-ig-arrow--dark {
+  background: #0b4151;
+  border-color: #0b4151;
+  color: #ffffff;
+}
+
+.vita-ig-arrow:hover {
+  transform: scale(1.06);
+}
+
+.vita-ig-track {
+  display: flex;
+  gap: 18px;
+  width: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 6px 20px 14px;
+  scrollbar-width: none;
+}
+
+@media (min-width: 768px) {
+  .vita-ig-track {
+    padding: 6px 40px 14px;
+  }
+}
+
+.vita-ig-track::-webkit-scrollbar {
+  display: none;
+}
+
+.vita-ig-card {
+  position: relative;
+  flex: 0 0 280px;
+  aspect-ratio: 9 / 16;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #062f3a;
+  color: #ffffff !important;
+  text-decoration: none;
+  scroll-snap-align: start;
+  box-shadow: 0 18px 40px -16px rgba(6, 47, 58, 0.35);
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+
+@media (min-width: 768px) {
+  .vita-ig-card {
+    flex: 0 0 300px;
+  }
+}
+
+.vita-ig-card:hover {
+  transform: translateY(-4px);
+}
+
+.vita-ig-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.vita-ig-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0) 100%);
+}
+
+.vita-ig-author {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #ffffff !important;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.vita-ig-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  padding: 2px;
+  background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.vita-ig-avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  background: #ffffff;
+  object-fit: contain;
+  padding: 2px;
+}
+
+.vita-ig-badge {
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: rgba(0, 0, 0, 0.52);
+  backdrop-filter: blur(8px);
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.vita-ig-side {
+  position: absolute;
+  right: 12px;
+  bottom: 92px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+}
+
+.vita-ig-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  padding: 44px 14px 14px;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.84) 0%, rgba(0, 0, 0, 0.35) 65%, rgba(0, 0, 0, 0) 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.vita-ig-cap {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #ffffff;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.vita-ig-date {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.vita-ig-hint {
+  margin: 0;
+  font-size: 13px;
+  color: #164857;
+}
+
+/* =========================================================
+   Performance: Skip off-screen paint & lighten heavy grain
+   ========================================================= */
+.vita-film-grain,
+.vita-burn-grain {
+  display: none !important;
+}
+
+#symptomes,
+#instagram,
+#faq,
+#cta-sourire,
+#localisation-contact {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 700px;
 }

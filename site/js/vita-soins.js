@@ -146,8 +146,10 @@
   }
 
   var raf = 0;
+  var introInView = true;
   function updateScroll() {
     raf = 0;
+    if (!introInView) return;
     var rect = section.getBoundingClientRect();
     var vh = window.innerHeight || 1;
 
@@ -182,7 +184,18 @@
   }
 
   function onScroll() {
+    if (!introInView) return;
     if (!raf) raf = requestAnimationFrame(updateScroll);
+  }
+
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(
+      function (entries) {
+        introInView = !!(entries[0] && entries[0].isIntersecting);
+        if (introInView) onScroll();
+      },
+      { rootMargin: "200px 0px" }
+    ).observe(section);
   }
 
   updateScroll();
@@ -306,13 +319,27 @@
     }
   }
 
+  var burnInView = false;
   function onScroll() {
+    if (!burnInView) return;
     if (!raf) raf = requestAnimationFrame(update);
   }
 
   function onResize() {
     measure();
-    onScroll();
+    if (burnInView) onScroll();
+  }
+
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(
+      function (entries) {
+        burnInView = !!(entries[0] && entries[0].isIntersecting);
+        if (burnInView) onScroll();
+      },
+      { rootMargin: "200px 0px" }
+    ).observe(runway);
+  } else {
+    burnInView = true;
   }
 
   measure();
@@ -351,8 +378,22 @@
     });
   }
 
+  var zpInView = false;
   function onScroll() {
+    if (!zpInView) return;
     if (!raf) raf = requestAnimationFrame(update);
+  }
+
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(
+      function (entries) {
+        zpInView = !!(entries[0] && entries[0].isIntersecting);
+        if (zpInView) onScroll();
+      },
+      { rootMargin: "200px 0px" }
+    ).observe(runway);
+  } else {
+    zpInView = true;
   }
 
   update();
@@ -502,7 +543,7 @@
       if (fallback) fallback.style.opacity = String(rev);
       return;
     }
-    var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    var dpr = Math.min(window.devicePixelRatio || 1, 1);
     var w = Math.max(1, Math.round(canvas.clientWidth * dpr));
     var h = Math.max(1, Math.round(canvas.clientHeight * dpr));
     if (canvas.width !== w || canvas.height !== h) {
@@ -575,6 +616,10 @@
     ".vita-zp-title",
     ".vita-praticien-title",
     "#testimonials h2",
+    "#symptomes h2",
+    "#instagram h2",
+    "#faq h2",
+    "#cta-sourire h2",
     "#localisation-contact h2"
   ].join(", ");
 
@@ -655,5 +700,180 @@
 
   headings.forEach(function (el) {
     io.observe(el);
+  });
+})();
+
+/* Interactive Symptoms Selector ("Dites-nous où vous avez mal") */
+(function () {
+  var root = document.querySelector("[data-vita-symptoms]");
+  if (!root) return;
+
+  var data = {
+    carie: {
+      title: "Soins des caries & urgence douce",
+      desc: "Une sensibilité au chaud, au froid ou une douleur lancinante mérite un diagnostic rapide. Nous traitons les caries sans douleur et préservons au maximum votre dent naturelle dès la première séance.",
+      note: "Prise en charge rapide · Radiologie sur place · Anesthésie douce",
+      msg: "Bonjour Dr. Ayoub El Harradi, j'ai une douleur ou carie et je souhaite prendre rendez-vous."
+    },
+    gencives: {
+      title: "Détartrage & soins des gencives",
+      desc: "Des gencives rouges, gonflées ou qui saignent au brossage signalent souvent une accumulation de tartre. Un détartrage doux et un bilan parodontal permettent de retrouver des gencives saines rapidement.",
+      note: "Détartrage doux · Polissage · Conseils d’hygiène personnalisés",
+      msg: "Bonjour Dr. Ayoub El Harradi, j'ai les gencives qui saignent et je souhaite prendre rendez-vous."
+    },
+    blanchiment: {
+      title: "Blanchiment & esthétique du sourire",
+      desc: "Éclaircissez votre sourire en toute sécurité avec un protocole adapté à votre émail, ou optez pour des facettes céramiques sur mesure pour un rendu naturel et lumineux.",
+      note: "Teinte naturelle · Sensibilité maîtrisée · Résultat durable",
+      msg: "Bonjour Dr. Ayoub El Harradi, je souhaite des informations pour un blanchiment ou des facettes."
+    },
+    implant: {
+      title: "Implantologie & prothèses fixes",
+      desc: "Une dent cassée ou manquante peut être remplacée durablement par un implant, une couronne céramique ou un bridge afin de retrouver confort de mastication et esthétique naturelle.",
+      note: "Implantologie moderne · Couronnes céramiques · Devis clair",
+      msg: "Bonjour Dr. Ayoub El Harradi, je souhaite consulter pour une dent cassée ou un implant dentaire."
+    },
+    ortho: {
+      title: "Orthodontie & alignement discret",
+      desc: "Pour enfants, adolescents et adultes : aligneurs transparents ou traitement orthodontique sur mesure pour corriger l’alignement des dents tout en douceur.",
+      note: "Aligneurs transparents · Enfants & adultes · Suivi régulier",
+      msg: "Bonjour Dr. Ayoub El Harradi, je souhaite prendre rendez-vous pour un bilan orthodontie / alignement."
+    },
+    controle: {
+      title: "Bilan complet & prévention",
+      desc: "Un contrôle régulier tous les 6 mois permet d’éviter les soins lourds : examen complet, radiologie si besoin et nettoyage professionnel pour garder un sourire en pleine santé.",
+      note: "Bilan complet · Prévention famille · Accueil Guéliz Marrakech",
+      msg: "Bonjour Dr. Ayoub El Harradi, je souhaite réserver un bilan dentaire et un détartrage."
+    }
+  };
+
+  var chips = [].slice.call(root.querySelectorAll(".vita-sym-chip"));
+  var titleEl = root.querySelector("[data-sym-title]");
+  var descEl = root.querySelector("[data-sym-desc]");
+  var noteEl = root.querySelector("[data-sym-note]");
+  var waEl = root.querySelector("[data-sym-wa]");
+
+  chips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      var key = chip.getAttribute("data-sym");
+      var item = data[key];
+      if (!item) return;
+
+      chips.forEach(function (c) {
+        var active = c === chip;
+        c.classList.toggle("is-active", active);
+        c.setAttribute("aria-selected", active ? "true" : "false");
+      });
+
+      if (titleEl) titleEl.textContent = item.title;
+      if (descEl) descEl.textContent = item.desc;
+      if (noteEl) noteEl.textContent = item.note;
+      if (waEl) {
+        waEl.setAttribute("href", "https://wa.me/212600000000?text=" + encodeURIComponent(item.msg));
+      }
+    });
+  });
+})();
+
+/* Add Google Reviews G-logo badge + 5 gold stars to every testimonial card */
+(function () {
+  var slider = document.querySelector('#testimonials [data-component="testimonials-slider"]');
+  if (!slider) return;
+  var gSvg = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24Z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09Z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96Z"/></svg>';
+
+  slider.querySelectorAll(".swiper-slide > div").forEach(function (card) {
+    if (card.querySelector(".vita-g-card-badge")) return;
+
+    var badge = document.createElement("span");
+    badge.className = "vita-g-card-badge";
+    badge.setAttribute("title", "Avis Google vérifié");
+    badge.innerHTML = gSvg;
+    card.appendChild(badge);
+
+    var headerBlock = card.querySelector("div:not(.prose)");
+    if (headerBlock) {
+      var stars = document.createElement("div");
+      stars.className = "vita-g-stars";
+      stars.innerHTML = '<span class="vita-g-gold" aria-label="5 sur 5">★★★★★</span><span>Avis Google</span>';
+      headerBlock.appendChild(stars);
+    }
+  });
+})();
+
+/* Instagram Reels & Stories Carousel controls + auto-advance + Reel tap-to-play */
+(function () {
+  var root = document.querySelector("[data-vita-ig]");
+  if (!root) return;
+  var track = root.querySelector("[data-ig-track]");
+  var prev = root.querySelector("[data-ig-prev]");
+  var next = root.querySelector("[data-ig-next]");
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var paused = false;
+
+  function stepNext() {
+    if (!track) return;
+    var maxScroll = track.scrollWidth - track.clientWidth;
+    if (track.scrollLeft >= maxScroll - 12) {
+      track.scrollTo({ left: 0, behavior: "smooth" });
+    } else {
+      track.scrollBy({ left: 320, behavior: "smooth" });
+    }
+  }
+
+  if (track && prev && next) {
+    prev.addEventListener("click", function () {
+      track.scrollBy({ left: -320, behavior: "smooth" });
+    });
+    next.addEventListener("click", stepNext);
+  }
+
+  if (track && !reduce) {
+    ["mouseenter", "focusin", "touchstart"].forEach(function (ev) {
+      track.addEventListener(ev, function () { paused = true; }, { passive: true });
+    });
+    ["mouseleave", "focusout", "touchend"].forEach(function (ev) {
+      track.addEventListener(ev, function () { paused = false; }, { passive: true });
+    });
+    setInterval(function () {
+      if (paused) return;
+      var rect = root.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+      stepNext();
+    }, 3400);
+  }
+
+  root.querySelectorAll("[data-ig-reel]").forEach(function (card) {
+    var vid = card.querySelector("video");
+    if (!vid) return;
+    card.addEventListener("click", function (e) {
+      if (e.target.closest("a")) return;
+      if (vid.paused) {
+        vid.play().catch(function () {});
+      } else {
+        vid.pause();
+      }
+    });
+  });
+})();
+
+/* Performance: Play videos ONLY while visible in viewport, pause immediately off-screen */
+(function () {
+  var videos = [].slice.call(document.querySelectorAll("video"));
+  if (!videos.length || !("IntersectionObserver" in window)) return;
+  var vio = new IntersectionObserver(
+    function (entries) {
+      entries.forEach(function (entry) {
+        var v = entry.target;
+        if (entry.isIntersecting) {
+          v.play().catch(function () {});
+        } else if (!v.paused) {
+          v.pause();
+        }
+      });
+    },
+    { threshold: 0.15 }
+  );
+  videos.forEach(function (v) {
+    vio.observe(v);
   });
 })();
