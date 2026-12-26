@@ -703,74 +703,44 @@
   });
 })();
 
-/* Interactive Symptoms Selector ("Dites-nous où vous avez mal") */
+/* Interactive Hover Links ("Dites-nous où vous avez mal") — letter wave + mouse-tracked floating photo */
 (function () {
-  var root = document.querySelector("[data-vita-symptoms]");
+  var root = document.querySelector("[data-vita-hover-links]");
   if (!root) return;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  var data = {
-    carie: {
-      title: "Soins des caries & urgence douce",
-      desc: "Une sensibilité au chaud, au froid ou une douleur lancinante mérite un diagnostic rapide. Nous traitons les caries sans douleur et préservons au maximum votre dent naturelle dès la première séance.",
-      note: "Prise en charge rapide · Radiologie sur place · Anesthésie douce",
-      msg: "Bonjour Dr. Ayoub El Harradi, j'ai une douleur ou carie et je souhaite prendre rendez-vous."
-    },
-    gencives: {
-      title: "Détartrage & soins des gencives",
-      desc: "Des gencives rouges, gonflées ou qui saignent au brossage signalent souvent une accumulation de tartre. Un détartrage doux et un bilan parodontal permettent de retrouver des gencives saines rapidement.",
-      note: "Détartrage doux · Polissage · Conseils d’hygiène personnalisés",
-      msg: "Bonjour Dr. Ayoub El Harradi, j'ai les gencives qui saignent et je souhaite prendre rendez-vous."
-    },
-    blanchiment: {
-      title: "Blanchiment & esthétique du sourire",
-      desc: "Éclaircissez votre sourire en toute sécurité avec un protocole adapté à votre émail, ou optez pour des facettes céramiques sur mesure pour un rendu naturel et lumineux.",
-      note: "Teinte naturelle · Sensibilité maîtrisée · Résultat durable",
-      msg: "Bonjour Dr. Ayoub El Harradi, je souhaite des informations pour un blanchiment ou des facettes."
-    },
-    implant: {
-      title: "Implantologie & prothèses fixes",
-      desc: "Une dent cassée ou manquante peut être remplacée durablement par un implant, une couronne céramique ou un bridge afin de retrouver confort de mastication et esthétique naturelle.",
-      note: "Implantologie moderne · Couronnes céramiques · Devis clair",
-      msg: "Bonjour Dr. Ayoub El Harradi, je souhaite consulter pour une dent cassée ou un implant dentaire."
-    },
-    ortho: {
-      title: "Orthodontie & alignement discret",
-      desc: "Pour enfants, adolescents et adultes : aligneurs transparents ou traitement orthodontique sur mesure pour corriger l’alignement des dents tout en douceur.",
-      note: "Aligneurs transparents · Enfants & adultes · Suivi régulier",
-      msg: "Bonjour Dr. Ayoub El Harradi, je souhaite prendre rendez-vous pour un bilan orthodontie / alignement."
-    },
-    controle: {
-      title: "Bilan complet & prévention",
-      desc: "Un contrôle régulier tous les 6 mois permet d’éviter les soins lourds : examen complet, radiologie si besoin et nettoyage professionnel pour garder un sourire en pleine santé.",
-      note: "Bilan complet · Prévention famille · Accueil Guéliz Marrakech",
-      msg: "Bonjour Dr. Ayoub El Harradi, je souhaite réserver un bilan dentaire et un détartrage."
-    }
-  };
+  root.querySelectorAll("[data-hl-heading]").forEach(function (el) {
+    var txt = el.textContent.trim();
+    if (!txt || reduce) return;
+    el.setAttribute("aria-label", txt);
+    el.textContent = "";
+    Array.from(txt).forEach(function (ch, idx) {
+      var sp = document.createElement("span");
+      sp.className = "vita-hl-ch";
+      sp.setAttribute("aria-hidden", "true");
+      sp.style.setProperty("--hl-i", String(idx));
+      sp.textContent = ch === " " ? "\u00A0" : ch;
+      el.appendChild(sp);
+    });
+  });
 
-  var chips = [].slice.call(root.querySelectorAll(".vita-sym-chip"));
-  var titleEl = root.querySelector("[data-sym-title]");
-  var descEl = root.querySelector("[data-sym-desc]");
-  var noteEl = root.querySelector("[data-sym-note]");
-  var waEl = root.querySelector("[data-sym-wa]");
+  if (reduce) return;
 
-  chips.forEach(function (chip) {
-    chip.addEventListener("click", function () {
-      var key = chip.getAttribute("data-sym");
-      var item = data[key];
-      if (!item) return;
-
-      chips.forEach(function (c) {
-        var active = c === chip;
-        c.classList.toggle("is-active", active);
-        c.setAttribute("aria-selected", active ? "true" : "false");
-      });
-
-      if (titleEl) titleEl.textContent = item.title;
-      if (descEl) descEl.textContent = item.desc;
-      if (noteEl) noteEl.textContent = item.note;
-      if (waEl) {
-        waEl.setAttribute("href", "https://wa.me/212600000000?text=" + encodeURIComponent(item.msg));
-      }
+  root.querySelectorAll(".vita-hl-row").forEach(function (row) {
+    var img = row.querySelector(".vita-hl-img");
+    if (!img) return;
+    row.addEventListener("mousemove", function (e) {
+      var rect = row.getBoundingClientRect();
+      var xPct = (e.clientX - rect.left) / (rect.width || 1) - 0.5;
+      var yPct = (e.clientY - rect.top) / (rect.height || 1) - 0.5;
+      var leftPct = 50 - xPct * 20; // maps [-0.5, 0.5] -> [60%, 40%]
+      var topPct = 50 - yPct * 20;  // maps [-0.5, 0.5] -> [60%, 40%]
+      img.style.setProperty("--hl-x", leftPct.toFixed(2) + "%");
+      img.style.setProperty("--hl-y", topPct.toFixed(2) + "%");
+    });
+    row.addEventListener("mouseleave", function () {
+      img.style.setProperty("--hl-x", "55%");
+      img.style.setProperty("--hl-y", "50%");
     });
   });
 })();

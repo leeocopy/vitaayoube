@@ -2582,7 +2582,7 @@ body {
 }
 
 /* =========================================================
-   Section 8: Interactive Symptoms Selector (VITA style)
+   Section 8: Interactive Hover Links ("Dites-nous où vous avez mal")
    ========================================================= */
 .vita-symptoms-section {
   background: #f3fbfe;
@@ -2597,11 +2597,11 @@ body {
 }
 
 .vita-symptoms-inner {
-  max-width: 1160px;
+  max-width: 1120px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: 36px;
 }
 
 .vita-symptoms-head {
@@ -2628,90 +2628,143 @@ body {
   color: #164857;
 }
 
-.vita-symptoms-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.vita-sym-chip {
-  appearance: none;
-  border: 1px solid rgba(11, 65, 81, 0.22);
-  background: #ffffff;
-  color: #0b4151;
-  border-radius: 9999px;
-  padding: 11px 20px;
-  font-size: 15px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-}
-
-.vita-sym-chip:hover {
-  border-color: #0b4151;
-  transform: translateY(-1px);
-}
-
-.vita-sym-chip.is-active {
-  background: #0b4151;
-  border-color: #0b4151;
-  color: #ffffff;
-}
-
-.vita-symptoms-panel {
-  background: #ffffff;
-  border: 1px solid rgba(11, 65, 81, 0.12);
-  border-radius: 24px;
-  padding: 28px 24px;
-  box-shadow: 0 20px 48px -20px rgba(11, 65, 81, 0.16);
+.vita-hl-list {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  width: 100%;
 }
 
-@media (min-width: 860px) {
-  .vita-symptoms-panel {
-    padding: 36px 40px;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: 40px;
+.vita-hl-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 0;
+  border-bottom: 2px solid rgba(11, 65, 81, 0.16);
+  text-decoration: none;
+  color: #0b4151;
+  transition: border-color 0.45s ease;
+}
+
+@media (min-width: 768px) {
+  .vita-hl-row {
+    padding: 32px 0;
   }
 }
 
-.vita-sym-content {
-  max-width: 640px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+.vita-hl-row:hover {
+  border-bottom-color: #0b4151;
 }
 
-.vita-sym-panel-title {
-  margin: 0;
-  font-size: clamp(22px, 2.2vw, 30px);
+.vita-hl-text {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.vita-hl-heading {
+  display: block;
+  font-size: clamp(28px, 4.4vw, 60px);
   font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: rgba(11, 65, 81, 0.76);
+  transition: color 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vita-hl-row:hover .vita-hl-heading {
+  color: #0b4151;
+  transform: translateX(-14px);
+}
+
+.vita-hl-ch {
+  display: inline-block;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--hl-i, 0) * 24ms);
+}
+
+.vita-hl-row:hover .vita-hl-ch {
+  transform: translateX(14px);
+}
+
+.vita-hl-sub {
+  display: block;
+  font-size: clamp(14px, 1.15vw, 17px);
+  font-weight: 500;
+  line-height: 1.5;
+  color: rgba(11, 65, 81, 0.72);
+  transition: color 0.45s ease;
+}
+
+.vita-hl-row:hover .vita-hl-sub {
   color: #0b4151;
 }
 
-.vita-sym-panel-desc {
-  margin: 0;
-  font-size: 16px;
-  line-height: 1.65;
-  color: #164857;
+.vita-hl-img {
+  position: absolute;
+  top: var(--hl-y, 50%);
+  left: var(--hl-x, 55%);
+  z-index: 2;
+  width: 150px;
+  height: 108px;
+  border-radius: 14px;
+  object-fit: cover;
+  box-shadow: 0 22px 44px -14px rgba(6, 47, 58, 0.38);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-10%, -50%) scale(0) rotate(-12.5deg);
+  transition:
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.25s ease;
 }
 
-.vita-sym-panel-note {
-  margin: 4px 0 0;
-  font-size: 14px;
-  font-weight: 700;
-  color: #0076a8;
+@media (min-width: 768px) {
+  .vita-hl-img {
+    width: 260px;
+    height: 192px;
+  }
 }
 
-.vita-sym-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+.vita-hl-row:hover .vita-hl-img {
+  opacity: 1;
+  transform: translate(-10%, -50%) scale(1) rotate(12.5deg);
+}
+
+.vita-hl-arrow-wrap {
+  position: relative;
+  z-index: 10;
+  overflow: hidden;
   flex-shrink: 0;
+}
+
+.vita-hl-arrow {
+  padding: 12px;
+  color: #0b4151;
+  transform: translateX(100%);
+  opacity: 0;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+
+.vita-hl-row:hover .vita-hl-arrow {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+@media (hover: none), (max-width: 767px) {
+  .vita-hl-heading {
+    color: #0b4151;
+  }
+  .vita-hl-img {
+    display: none;
+  }
+  .vita-hl-arrow {
+    transform: none;
+    opacity: 1;
+    padding: 6px;
+  }
 }
 
 /* =========================================================
@@ -2816,66 +2869,120 @@ body {
 }
 
 /* =========================================================
-   Section 11: Final CTA Band "Parlons de votre sourire"
+   Section 11: Worth Keeping CTA (cta69 — Giant Marquee Backdrop)
    ========================================================= */
+@keyframes vita-cta69-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
 .vita-ctaband-section {
+  position: relative;
+  overflow: hidden;
   background: #0b4151;
   color: #ffffff;
-  padding: 72px 20px;
+  padding: 96px 20px;
+  width: 100%;
 }
 
 @media (min-width: 768px) {
   .vita-ctaband-section {
-    padding: 88px 40px;
+    padding: 132px 40px;
+  }
+}
+
+.vita-cta69-marquee-wrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.vita-cta69-marquee-track {
+  display: flex;
+  width: max-content;
+  flex-shrink: 0;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.065);
+  animation: vita-cta69-marquee 42s linear infinite;
+  will-change: transform;
+}
+
+.vita-cta69-marquee-text {
+  font-size: clamp(96px, 16vw, 220px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  word-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vita-cta69-marquee-track {
+    animation: none;
   }
 }
 
 .vita-ctaband-inner {
-  max-width: 1200px;
+  position: relative;
+  z-index: 2;
+  max-width: 780px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  align-items: center;
+  text-align: center;
+  gap: 0;
 }
 
-@media (min-width: 900px) {
-  .vita-ctaband-inner {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: 48px;
-  }
-}
-
-.vita-ctaband-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  max-width: 640px;
+.vita-cta69-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #e6f7fd;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .vita-ctaband-title {
   margin: 0;
-  font-size: clamp(30px, 4vw, 56px);
+  font-size: clamp(36px, 5.4vw, 72px);
   font-weight: 900;
   line-height: 1.04;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   text-transform: uppercase;
   color: #ffffff;
+  justify-content: center;
 }
 
 .vita-ctaband-desc {
-  margin: 0;
-  font-size: clamp(16px, 1.25vw, 19px);
+  margin: 20px 0 0;
+  max-width: 580px;
+  font-size: clamp(17px, 1.35vw, 21px);
   line-height: 1.6;
   color: #d6f3fc;
 }
 
 .vita-ctaband-actions {
+  margin-top: 38px;
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  flex-shrink: 0;
+  justify-content: center;
+  gap: 14px;
 }
 
 .vita-ctaband-call {
@@ -2887,6 +2994,13 @@ body {
 .vita-sym-actions .vita-sticky-wa {
   background: #15803d !important;
   color: #ffffff !important;
+}
+
+.vita-cta69-footnote {
+  margin: 26px 0 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: rgba(214, 243, 252, 0.85);
 }
 
 /* =========================================================
