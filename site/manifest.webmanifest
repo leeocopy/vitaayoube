@@ -1,0 +1,19 @@
+{
+  "name": "Centre Dentaire VITA — Dr. Ayoub El Harradi",
+  "short_name": "Centre VITA",
+  "description": "Centre Dentaire VITA à Guéliz, Marrakech — Dr. Ayoub El Harradi : prévention, esthétique, blanchiment, implants et orthodontie.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0b4151",
+  "lang": "fr-MA",
+  "icons": [
+    {
+      "src": "/brand/vita-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
+

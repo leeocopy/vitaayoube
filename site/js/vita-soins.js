@@ -4,7 +4,7 @@
   var desktop = window.matchMedia("(min-width:900px)");
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var row = document.getElementById("sr-row");
-  var pin = document.getElementById("sr-tripin");
+  var pin = document.getElementById("soins");
   if (!row || !pin) return;
 
   var ps = [].slice.call(row.querySelectorAll(".sr-tp"));
@@ -210,142 +210,6 @@
       mediaEl.style.setProperty("--mouse-y", e.clientY - rect.top + "px");
     });
   }
-})();
-
-/* ScrollBurnText engine (exact lens approach + glyph burn + RGB chromatic split) */
-(function () {
-  var root = document.querySelector("[data-vita-burn]");
-  if (!root) return;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-  var runway = root.querySelector(".vita-burn-runway");
-  var counterEl = root.querySelector(".vita-burn-counter");
-  var hintEl = root.querySelector(".vita-burn-hint");
-  var blocks = [].slice.call(root.querySelectorAll(".vita-burn-block"));
-  if (!runway || !blocks.length) return;
-
-  var BURN_AT = 0.62;
-  var BURN_SPAN = 0.38;
-  var LEAD = 0.7;
-  var DIM = 0.3;
-  var OPEN = 0.22;
-  var FAR = 4;
-  var NEAR = 0.25;
-  var RAMP = 0.09;
-
-  function clamp01(v) {
-    return Math.min(1, Math.max(0, v));
-  }
-
-  // Split each block into glyph spans
-  blocks.forEach(function (block) {
-    var txt = block.textContent.trim();
-    block.textContent = "";
-    Array.from(txt).forEach(function (ch) {
-      if (ch === " ") {
-        block.appendChild(document.createTextNode(" "));
-      } else {
-        var sp = document.createElement("span");
-        sp.textContent = ch;
-        block.appendChild(sp);
-      }
-    });
-  });
-
-  function measure() {
-    blocks.forEach(function (block) {
-      var w = block.offsetWidth || 1;
-      var h = block.offsetHeight || 1;
-      [].slice.call(block.children).forEach(function (node) {
-        var x = (node.offsetLeft + node.offsetWidth / 2) / w;
-        var y = (node.offsetTop + node.offsetHeight / 2) / h;
-        var blob =
-          0.5 +
-          0.28 * Math.sin(x * 11.3 + y * 6.1 + 1.7) +
-          0.22 * Math.sin(x * 5.7 - y * 13.9 + 4.2);
-        var middle = Math.hypot(x - 0.5, (y - 0.5) * 1.15) / 0.62;
-        node.style.setProperty("--t", String(clamp01(0.05 + 0.55 * middle + 0.45 * blob)));
-      });
-    });
-  }
-
-  var burnt = [];
-  var active = -1;
-  var raf = 0;
-
-  function update() {
-    raf = 0;
-    var rect = runway.getBoundingClientRect();
-    var vh = window.innerHeight || 1;
-    var p = clamp01(-rect.top / (rect.height - vh || 1));
-    var count = blocks.length;
-    var t = -LEAD + p * (count - 1 + LEAD + BURN_AT);
-    var front = 0;
-
-    blocks.forEach(function (block, i) {
-      var wrap = block.parentElement;
-      if (!wrap) return;
-      var q = t - i;
-      if (q > 1) front = Math.min(i + 1, count - 1);
-
-      var alpha = clamp01((q + LEAD + OPEN) / 0.45) * (DIM + (1 - DIM) * clamp01(q / 0.45));
-      if (alpha <= 0 || q > 1) {
-        wrap.style.visibility = "hidden";
-        return;
-      }
-      wrap.style.visibility = "visible";
-      wrap.style.opacity = String(alpha);
-
-      var depth = Math.max(FAR - ((FAR - NEAR) * (q + LEAD)) / (1 + LEAD), NEAR);
-      wrap.style.transform = "scale(" + 1 / depth + ")";
-
-      var burn = clamp01((q - BURN_AT) / BURN_SPAN) * (1 + RAMP);
-      if (burnt[i] !== burn) {
-        burnt[i] = burn;
-        block.style.setProperty("--b", String(burn));
-        block.style.setProperty("--ab", String(0.35 + burn * 2.6));
-      }
-    });
-
-    if (hintEl) {
-      hintEl.style.opacity = String(clamp01(1 - p / 0.08));
-    }
-    if (active !== front) {
-      active = front;
-      if (counterEl) {
-        counterEl.textContent =
-          String(front + 1).padStart(2, "0") + " / " + String(count).padStart(2, "0");
-      }
-    }
-  }
-
-  var burnInView = false;
-  function onScroll() {
-    if (!burnInView) return;
-    if (!raf) raf = requestAnimationFrame(update);
-  }
-
-  function onResize() {
-    measure();
-    if (burnInView) onScroll();
-  }
-
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(
-      function (entries) {
-        burnInView = !!(entries[0] && entries[0].isIntersecting);
-        if (burnInView) onScroll();
-      },
-      { rootMargin: "200px 0px" }
-    ).observe(runway);
-  } else {
-    burnInView = true;
-  }
-
-  measure();
-  update();
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", onResize);
 })();
 
 /* ZoomParallax scroll-driven 7-layer scale engine */
@@ -770,15 +634,17 @@
   });
 })();
 
-/* Instagram Reels & Stories Carousel controls + auto-advance + Reel tap-to-play */
+/* Instagram Reels & Stories Carousel + Full-Screen Lightbox Modal */
 (function () {
   var root = document.querySelector("[data-vita-ig]");
   if (!root) return;
   var track = root.querySelector("[data-ig-track]");
   var prev = root.querySelector("[data-ig-prev]");
   var next = root.querySelector("[data-ig-next]");
+  var cards = [].slice.call(root.querySelectorAll("[data-ig-item]"));
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var paused = false;
+  var activeIndex = 0;
 
   function stepNext() {
     if (!track) return;
@@ -791,9 +657,7 @@
   }
 
   if (track && prev && next) {
-    prev.addEventListener("click", function () {
-      track.scrollBy({ left: -320, behavior: "smooth" });
-    });
+    prev.addEventListener("click", function () { track.scrollBy({ left: -320, behavior: "smooth" }); });
     next.addEventListener("click", stepNext);
   }
 
@@ -805,28 +669,195 @@
       track.addEventListener(ev, function () { paused = false; }, { passive: true });
     });
     setInterval(function () {
-      if (paused) return;
+      if (paused || document.body.classList.contains("vita-modal-open")) return;
       var rect = root.getBoundingClientRect();
       if (rect.bottom < 0 || rect.top > window.innerHeight) return;
       stepNext();
-    }, 3400);
+    }, 3800);
   }
 
-  root.querySelectorAll("[data-ig-reel]").forEach(function (card) {
-    var vid = card.querySelector("video");
-    if (!vid) return;
+  /* Full-Screen Reel / Story Lightbox */
+  var lb = null;
+  var lbVid = null;
+  var lbRaf = 0;
+
+  function ensureLightbox() {
+    if (lb) return lb;
+    lb = document.createElement("div");
+    lb.className = "vita-ig-lb";
+    lb.id = "vita-ig-lightbox";
+    lb.setAttribute("role", "dialog");
+    lb.setAttribute("aria-modal", "true");
+    lb.setAttribute("aria-label", "Lecteur Instagram Centre Dentaire VITA");
+    lb.hidden = true;
+    lb.innerHTML =
+      '<button type="button" class="vita-ig-lb-nav vita-ig-lb-prev" data-lb-prev aria-label="Précédent">‹</button>' +
+      '<div class="vita-ig-lb-shell">' +
+      '  <div class="vita-ig-lb-progress"><div class="vita-ig-lb-progress-fill" data-lb-progress></div></div>' +
+      '  <div class="vita-ig-lb-topbar">' +
+      '    <div class="vita-ig-lb-author"><span class="vita-ig-avatar"><img src="/brand/vita-logo.webp" alt="" /></span><span>dr.ayoub_el_harradi</span><span class="vita-ig-lb-kind" data-lb-badge></span></div>' +
+      '    <div class="vita-ig-lb-top-actions">' +
+      '      <button type="button" class="vita-ig-lb-ctrl" data-lb-play hidden aria-label="Lecture / Pause">⏸</button>' +
+      '      <button type="button" class="vita-ig-lb-ctrl" data-lb-mute hidden aria-label="Activer ou couper le son">🔇</button>' +
+      '      <button type="button" class="vita-ig-lb-ctrl vita-ig-lb-close" data-lb-close aria-label="Fermer">✕</button>' +
+      '    </div>' +
+      '  </div>' +
+      '  <div class="vita-ig-lb-stage" data-lb-stage></div>' +
+      '  <div class="vita-ig-lb-footer">' +
+      '    <p class="vita-ig-lb-cap" data-lb-cap></p>' +
+      '    <div class="vita-ig-lb-meta">' +
+      '      <span class="vita-ig-lb-date" data-lb-date></span>' +
+      '      <a class="vita-ig-lb-ext" href="https://www.instagram.com/dr.ayoub_el_harradi/" target="_blank" rel="noopener noreferrer">Voir @dr.ayoub_el_harradi sur Instagram ↗</a>' +
+      '    </div>' +
+      '  </div>' +
+      '</div>' +
+      '<button type="button" class="vita-ig-lb-nav vita-ig-lb-next" data-lb-next aria-label="Suivant">›</button>';
+
+    document.body.appendChild(lb);
+
+    lb.addEventListener("click", function (e) {
+      if (e.target === lb || e.target.closest("[data-lb-close]")) closeLb();
+      else if (e.target.closest("[data-lb-prev]")) showItem(activeIndex - 1);
+      else if (e.target.closest("[data-lb-next]")) showItem(activeIndex + 1);
+      else if (e.target.closest("[data-lb-play]")) togglePlay();
+      else if (e.target.closest("[data-lb-mute]")) toggleMute();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (!lb || lb.hidden) return;
+      if (e.key === "Escape") closeLb();
+      else if (e.key === "ArrowLeft") showItem(activeIndex - 1);
+      else if (e.key === "ArrowRight") showItem(activeIndex + 1);
+      else if (e.key === " ") { e.preventDefault(); togglePlay(); }
+    });
+
+    return lb;
+  }
+
+  function updateProgress() {
+    if (!lb || lb.hidden || !lbVid) return;
+    var fill = lb.querySelector("[data-lb-progress]");
+    if (fill && lbVid.duration) {
+      fill.style.width = ((lbVid.currentTime / lbVid.duration) * 100).toFixed(2) + "%";
+    }
+    lbRaf = requestAnimationFrame(updateProgress);
+  }
+
+  function togglePlay() {
+    if (!lbVid) return;
+    var btn = lb.querySelector("[data-lb-play]");
+    if (lbVid.paused) {
+      lbVid.play().catch(function () {});
+      if (btn) btn.textContent = "⏸";
+    } else {
+      lbVid.pause();
+      if (btn) btn.textContent = "▶";
+    }
+  }
+
+  function toggleMute() {
+    if (!lbVid) return;
+    lbVid.muted = !lbVid.muted;
+    var btn = lb.querySelector("[data-lb-mute]");
+    if (btn) btn.textContent = lbVid.muted ? "🔇" : "🔊";
+  }
+
+  function showItem(idx) {
+    if (!cards.length) return;
+    activeIndex = (idx + cards.length) % cards.length;
+    var card = cards[activeIndex];
+    var modal = ensureLightbox();
+    var stage = modal.querySelector("[data-lb-stage]");
+    var playBtn = modal.querySelector("[data-lb-play]");
+    var muteBtn = modal.querySelector("[data-lb-mute]");
+    var fill = modal.querySelector("[data-lb-progress]");
+
+    if (lbRaf) cancelAnimationFrame(lbRaf);
+    if (lbVid) { lbVid.pause(); lbVid = null; }
+    stage.innerHTML = "";
+    if (fill) fill.style.width = "0%";
+
+    var type = card.getAttribute("data-ig-type");
+    var src = card.getAttribute("data-ig-src");
+    var poster = card.getAttribute("data-ig-poster") || "";
+
+    modal.querySelector("[data-lb-badge]").textContent = card.getAttribute("data-ig-badge") || "";
+    modal.querySelector("[data-lb-cap]").textContent = card.getAttribute("data-ig-cap") || "";
+    modal.querySelector("[data-lb-date]").textContent = card.getAttribute("data-ig-date") || "";
+
+    if (type === "video") {
+      var v = document.createElement("video");
+      v.src = src;
+      if (poster) v.poster = poster;
+      v.autoplay = true;
+      v.muted = true;
+      v.loop = true;
+      v.playsInline = true;
+      v.className = "vita-ig-lb-media";
+      v.addEventListener("click", togglePlay);
+      stage.appendChild(v);
+      lbVid = v;
+      if (playBtn) { playBtn.hidden = false; playBtn.textContent = "⏸"; }
+      if (muteBtn) { muteBtn.hidden = false; muteBtn.textContent = "🔇"; }
+      v.play().catch(function () {});
+      lbRaf = requestAnimationFrame(updateProgress);
+    } else {
+      var img = document.createElement("img");
+      img.src = src;
+      img.alt = card.getAttribute("data-ig-cap") || "Centre Dentaire VITA";
+      img.className = "vita-ig-lb-media";
+      stage.appendChild(img);
+      if (playBtn) playBtn.hidden = true;
+      if (muteBtn) muteBtn.hidden = true;
+      if (fill) fill.style.width = "100%";
+    }
+  }
+
+  function openLb(idx) {
+    var modal = ensureLightbox();
+    document.querySelectorAll("video").forEach(function (v) { if (!v.paused) v.pause(); });
+    modal.hidden = false;
+    document.body.classList.add("vita-modal-open");
+    showItem(idx);
+    var closeBtn = modal.querySelector("[data-lb-close]");
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeLb() {
+    if (!lb) return;
+    if (lbRaf) cancelAnimationFrame(lbRaf);
+    if (lbVid) { lbVid.pause(); lbVid = null; }
+    lb.hidden = true;
+    document.body.classList.remove("vita-modal-open");
+  }
+
+  cards.forEach(function (card, i) {
     card.addEventListener("click", function (e) {
-      if (e.target.closest("a")) return;
-      if (vid.paused) {
-        vid.play().catch(function () {});
-      } else {
-        vid.pause();
+      e.preventDefault();
+      openLb(i);
+    });
+    card.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openLb(i);
       }
     });
   });
 })();
 
-/* Performance: Play videos ONLY while visible in viewport, pause immediately off-screen */
+/* FAQ dynamic aria-expanded synchronization */
+(function () {
+  document.querySelectorAll("#faq details.vita-faq-item").forEach(function (det) {
+    var sum = det.querySelector("summary");
+    if (!sum) return;
+    sum.setAttribute("aria-expanded", det.open ? "true" : "false");
+    det.addEventListener("toggle", function () {
+      sum.setAttribute("aria-expanded", det.open ? "true" : "false");
+    });
+  });
+})();
+
+/* Performance: Play inline videos ONLY while visible in viewport, pause immediately off-screen */
 (function () {
   var videos = [].slice.call(document.querySelectorAll("video"));
   if (!videos.length || !("IntersectionObserver" in window)) return;
@@ -834,6 +865,7 @@
     function (entries) {
       entries.forEach(function (entry) {
         var v = entry.target;
+        if (document.body.classList.contains("vita-modal-open")) return;
         if (entry.isIntersecting) {
           v.play().catch(function () {});
         } else if (!v.paused) {

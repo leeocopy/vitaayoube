@@ -18,14 +18,18 @@
     if (!menu || !toggleBtn) return;
     menu.classList.remove("is-open");
     navbar.classList.remove("is-open");
+    document.body.classList.remove("vita-menu-open");
     toggleBtn.setAttribute("aria-expanded", "false");
+    toggleBtn.setAttribute("aria-label", "Ouvrir le menu");
   }
 
   function openMenu() {
     if (!menu || !toggleBtn) return;
     menu.classList.add("is-open");
     navbar.classList.add("is-open");
+    document.body.classList.add("vita-menu-open");
     toggleBtn.setAttribute("aria-expanded", "true");
+    toggleBtn.setAttribute("aria-label", "Fermer le menu");
   }
 
   if (toggleBtn && menu) {

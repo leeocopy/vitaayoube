@@ -921,14 +921,9 @@ body {
 /* Hero Sharp Real Clinic Photo + Bottom-Up Light Blue Gradient */
 .hrh-stage {
   background:
-    linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0) 0%,
-      rgba(255, 255, 255, 0.08) 46%,
-      rgba(95, 208, 245, 0.65) 82%,
-      #5fd0f5 100%
-    ),
-    url("/brand/vita-hero-bg.jpg") center center / cover no-repeat !important;
+    linear-gradient(90deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.24) 55%, rgba(255, 255, 255, 0.04) 100%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.08) 48%, rgba(95, 208, 245, 0.68) 82%, #5fd0f5 100%),
+    url("/brand/vita-hero-bg.webp") center center / cover no-repeat !important;
   color: #0b4151 !important;
 }
 
@@ -1218,7 +1213,7 @@ body {
 
 .sr-tp.cr .tx .k,
 .sr-tp.wv .tx .k {
-  color: var(--gold);
+  color: #d6f3fc;
 }
 
 .sr-tp .tx h3 {
@@ -1257,12 +1252,12 @@ body {
 
 .sr-tp.cr .tx .no,
 .sr-tp.wv .tx .no {
-  color: var(--gold);
+  color: #e5f7fd;
 }
 
 .sr-tp .tx a {
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 1.82px;
   text-transform: uppercase;
   color: var(--ac) !important;
@@ -1271,7 +1266,10 @@ body {
 
 .sr-tp.cr .tx a,
 .sr-tp.wv .tx a {
-  color: var(--gold) !important;
+  color: #ffffff !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+  padding-bottom: 4px;
+  align-self: flex-start;
 }
 
 .sr-tp .tx a:hover {
@@ -1772,163 +1770,6 @@ body {
 }
 
 /* =========================================================
-   ScrollBurnText Comparison Section (white bg + subtle glow/grid)
-   ========================================================= */
-.vita-burn-section {
-  position: relative;
-  width: 100%;
-  background: #ffffff;
-  color: #0b4151;
-}
-
-.vita-burn-runway {
-  width: 100%;
-  height: calc(105vh * 3);
-}
-
-.vita-burn-stage {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  width: 100%;
-  overflow: hidden;
-  background: #ffffff;
-}
-
-.vita-burn-grid-bg {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-size: 64px 64px;
-  background-image:
-    linear-gradient(to right, rgba(11, 65, 81, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(11, 65, 81, 0.045) 1px, transparent 1px);
-  -webkit-mask-image: radial-gradient(ellipse at center, #000 0%, transparent 72%);
-  mask-image: radial-gradient(ellipse at center, #000 0%, transparent 72%);
-}
-
-.vita-burn-grain {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.22;
-  background-size: 180px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='gamma' exponent='4'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-}
-
-.vita-burn-wrap {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 0 20px;
-  will-change: transform, opacity;
-}
-
-.vita-burn-block {
-  position: relative;
-  margin: 0;
-  width: min(86vw, 44rem);
-  text-align: center;
-  font-size: clamp(1.3rem, 3.6vw, 2.75rem);
-  font-weight: 800;
-  line-height: 1.12;
-  letter-spacing: -0.02em;
-  color: #0b4151;
-  text-shadow:
-    calc(var(--ab, 0.35) * -1px) 0 rgba(255, 45, 85, 0.5),
-    calc(var(--ab, 0.35) * 1px) 0 rgba(0, 174, 239, 0.72);
-}
-
-.vita-burn-block span {
-  opacity: calc((var(--t, 1) + 0.09 - var(--b, 0)) * 11);
-}
-
-.vita-burn-counter {
-  position: absolute;
-  bottom: 136px;
-  left: 24px;
-  z-index: 10;
-  pointer-events: none;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  font-variant-numeric: tabular-nums;
-  color: rgba(11, 65, 81, 0.55);
-}
-
-@media (min-width: 768px) {
-  .vita-burn-counter {
-    bottom: 110px;
-    left: 40px;
-  }
-}
-
-.vita-burn-hint {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 152px;
-  z-index: 10;
-  text-align: center;
-  pointer-events: none;
-}
-
-@media (min-width: 768px) {
-  .vita-burn-hint {
-    bottom: 120px;
-  }
-}
-
-.vita-burn-hint span {
-  position: relative;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: rgba(11, 65, 81, 0.6);
-}
-
-.vita-burn-hint span::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 100%;
-  margin-top: 8px;
-  width: 1px;
-  height: 28px;
-  background: linear-gradient(to bottom, rgba(11, 65, 81, 0.45), transparent);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .vita-burn-runway {
-    height: auto !important;
-  }
-  .vita-burn-stage {
-    position: relative;
-    height: auto;
-    padding: 80px 24px;
-    display: grid;
-    gap: 36px;
-    place-items: center;
-  }
-  .vita-burn-wrap {
-    position: relative;
-    visibility: visible !important;
-    opacity: 1 !important;
-    transform: none !important;
-  }
-  .vita-burn-block {
-    text-shadow: none;
-  }
-  .vita-burn-counter,
-  .vita-burn-hint {
-    display: none;
-  }
-}
-
-/* =========================================================
    ZoomParallax Gallery Section (after Nos soins)
    ========================================================= */
 .vita-zp-section {
@@ -2278,13 +2119,13 @@ body {
 
 .vita-shutter-main {
   display: inline-block;
-  opacity: 0;
-  filter: blur(10px);
+  opacity: 0.35;
+  filter: blur(2px);
 }
 
 .vita-shutter-heading.is-shuttered .vita-shutter-main {
-  animation: vita-shutter-reveal 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  animation-delay: calc(var(--ch-i, 0) * 32ms + 240ms);
+  animation: vita-shutter-reveal 0.44s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(var(--ch-i, 0) * 18ms + 60ms);
 }
 
 .vita-shutter-slice {
@@ -2329,14 +2170,8 @@ body {
 }
 
 @keyframes vita-shutter-reveal {
-  0% {
-    opacity: 0;
-    filter: blur(10px);
-  }
-  100% {
-    opacity: 1;
-    filter: blur(0px);
-  }
+  0% { opacity: 0.35; filter: blur(2px); }
+  100% { opacity: 1; filter: blur(0px); }
 }
 
 @keyframes vita-shutter-ltr {
@@ -3407,8 +3242,7 @@ body {
 /* =========================================================
    Performance: Skip off-screen paint & lighten heavy grain
    ========================================================= */
-.vita-film-grain,
-.vita-burn-grain {
+.vita-film-grain {
   display: none !important;
 }
 
@@ -3419,4 +3253,456 @@ body {
 #localisation-contact {
   content-visibility: auto;
   contain-intrinsic-size: 1px 700px;
+}
+
+
+/* =========================================================
+   Pre-Delivery Polish: Ergonomics, A11y, Modals & IG Lightbox
+   ========================================================= */
+/* Immediate Hero visibility (never stuck hidden while JS hydrates) */
+.hrh-root .vita-hero-stack.hrh-fade {
+  visibility: visible !important;
+  opacity: 1;
+}
+
+/* Scroll margin for all anchored sections below fixed navbar */
+#praticien,
+#soins,
+#testimonials,
+#symptomes,
+#before-after,
+#vita-zoom-parallax,
+#instagram,
+#faq,
+#cta-sourire,
+#localisation-contact,
+#contacts {
+  scroll-margin-top: 88px;
+}
+
+/* Burger button >= 44x44px touch target */
+.vita-nav-btn-menu {
+  min-width: 44px;
+  min-height: 44px;
+  justify-content: center;
+}
+
+/* Compact desktop sticky bar (~54px), hidden on mobile (<768px) to avoid duplicating header CTAs,
+   and hidden whenever mobile drawer or any modal is open */
+[data-component="sticky-nav"] {
+  z-index: 40 !important;
+  bottom: 14px !important;
+}
+
+[data-component="sticky-nav"] > div > div {
+  padding: 6px 14px 6px 20px !important;
+  min-height: 52px !important;
+}
+
+[data-component="sticky-nav"] [data-component="progress-bar"],
+[data-component="sticky-nav"] picture img {
+  height: 34px !important;
+  width: auto !important;
+}
+
+[data-component="sticky-nav"] p {
+  font-size: 15px !important;
+}
+
+[data-component="sticky-nav"] .vita-sticky-wa,
+[data-component="sticky-nav"] .vita-sticky-call {
+  padding: 8px 16px !important;
+  font-size: 13px !important;
+}
+
+@media (max-width: 767px) {
+  [data-component="sticky-nav"] {
+    display: none !important;
+  }
+  .hrh-stage .hrh-foot {
+    bottom: 24px !important;
+  }
+  .vita-map-frame,
+  .vita-contact-map {
+    min-height: 300px !important;
+    height: 320px !important;
+  }
+}
+
+body.vita-menu-open [data-component="sticky-nav"],
+body.vita-modal-open [data-component="sticky-nav"] {
+  display: none !important;
+}
+
+body.vita-modal-open {
+  overflow: hidden;
+}
+
+/* Footer bottom clearance above compact sticky bar */
+footer {
+  padding-bottom: 88px;
+}
+
+/* RDV & Legal Modals */
+.vita-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  background: rgba(6, 47, 58, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.vita-modal-backdrop[hidden] {
+  display: none !important;
+}
+
+.vita-modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  max-height: 88svh;
+  overflow-y: auto;
+  background: #ffffff;
+  color: #0b4151;
+  border-radius: 24px;
+  padding: 28px 24px;
+  box-shadow: 0 28px 64px -18px rgba(6, 47, 58, 0.45);
+}
+
+.vita-modal-card--wide {
+  max-width: 680px;
+}
+
+.vita-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  border: 1px solid rgba(11, 65, 81, 0.16);
+  background: #f8fdff;
+  color: #0b4151;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.vita-modal-title {
+  margin: 0 40px 10px 0;
+  font-size: 24px;
+  font-weight: 900;
+  color: #0b4151;
+}
+
+.vita-modal-sub {
+  margin: 0 0 14px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #164857;
+}
+
+.vita-modal-context {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #eef9fd;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0b4151;
+}
+
+.vita-modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vita-modal-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 12px 18px;
+  border-radius: 9999px;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.vita-modal-btn--primary {
+  background: #0b4151;
+  color: #ffffff !important;
+}
+
+.vita-modal-btn--outline {
+  background: #f3fbfe;
+  border: 1px solid rgba(11, 65, 81, 0.2);
+  color: #0b4151 !important;
+}
+
+.vita-modal-btn:hover {
+  transform: translateY(-1px);
+}
+
+.vita-modal-prose {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #164857;
+}
+
+.vita-modal-prose a {
+  color: #0076a8;
+  text-decoration: underline;
+}
+
+/* Full-Screen Instagram Reel / Story Lightbox */
+.vita-ig-lb {
+  position: fixed;
+  inset: 0;
+  z-index: 9995;
+  background: rgba(5, 18, 24, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 16px;
+}
+
+.vita-ig-lb[hidden] {
+  display: none !important;
+}
+
+.vita-ig-lb-shell {
+  position: relative;
+  width: min(92vw, 420px);
+  height: min(90svh, 760px);
+  border-radius: 24px;
+  overflow: hidden;
+  background: #062f3a;
+  box-shadow: 0 32px 72px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+}
+
+.vita-ig-lb-progress {
+  position: absolute;
+  top: 8px;
+  left: 12px;
+  right: 12px;
+  height: 3px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.28);
+  z-index: 12;
+  overflow: hidden;
+}
+
+.vita-ig-lb-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: #ffffff;
+}
+
+.vita-ig-lb-topbar {
+  position: absolute;
+  top: 16px;
+  left: 12px;
+  right: 12px;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 9999px;
+  background: rgba(0, 0, 0, 0.45);
+  color: #ffffff;
+}
+
+.vita-ig-lb-author {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.vita-ig-lb-kind {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.vita-ig-lb-top-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.vita-ig-lb-ctrl {
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vita-ig-lb-ctrl[hidden] {
+  display: none !important;
+}
+
+.vita-ig-lb-stage {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  background: #000000;
+}
+
+.vita-ig-lb-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.vita-ig-lb-footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 12;
+  padding: 48px 16px 16px;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.4) 65%, rgba(0, 0, 0, 0) 100%);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.vita-ig-lb-cap {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #ffffff;
+}
+
+.vita-ig-lb-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.vita-ig-lb-date {
+  font-size: 12px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.vita-ig-lb-ext {
+  font-size: 12px;
+  font-weight: 700;
+  color: #8fe0fb !important;
+  text-decoration: underline;
+}
+
+.vita-ig-lb-nav {
+  width: 46px;
+  height: 46px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .vita-ig-lb-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 20;
+    width: 38px;
+    height: 38px;
+  }
+  .vita-ig-lb-prev { left: 8px; }
+  .vita-ig-lb-next { right: 8px; }
+}
+
+/* Cookie Consent Banner (only shown when VITA_GA_MEASUREMENT_ID is configured) */
+.vita-cookie-banner {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 80px;
+  z-index: 9980;
+  max-width: 640px;
+  margin: 0 auto;
+  background: #0b4151;
+  color: #ffffff;
+  border-radius: 18px;
+  padding: 16px 20px;
+  box-shadow: 0 20px 44px rgba(6, 47, 58, 0.45);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.vita-cookie-banner p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  flex: 1 1 260px;
+}
+
+.vita-cookie-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.vita-cookie-decline,
+.vita-cookie-accept {
+  padding: 8px 14px;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 0;
+}
+
+.vita-cookie-decline {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.vita-cookie-accept {
+  background: #ffffff;
+  color: #0b4151;
 }
