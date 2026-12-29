@@ -2375,14 +2375,23 @@ body {
 
 @media (max-width: 767px) {
   .hrh-stage .hrh-count {
-    top: 44% !important;
+    top: 48% !important;
   }
   .vita-hero-stack {
     gap: 11px;
   }
+  .vita-hero-cta-bar {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    max-width: 260px;
+    gap: 10px;
+  }
   .vita-hero-wa,
-  .vita-hero-call {
-    padding: 13px 22px;
+  .vita-hero-call,
+  .vita-hero-loc {
+    width: 100%;
+    padding: 13px 20px;
     font-size: 15px;
   }
 }
@@ -3705,4 +3714,110 @@ footer {
 .vita-cookie-accept {
   background: #ffffff;
   color: #0b4151;
+}
+
+/* Navbar & Hero Localisation Buttons */
+.vita-nav-btn-loc {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  color: #ffffff !important;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.vita-nav-btn-loc:hover {
+  background: rgba(255, 255, 255, 0.24);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 900px) {
+  .vita-nav-loc-label {
+    display: none;
+  }
+  .vita-nav-btn-loc {
+    padding: 8px 10px;
+    min-width: 36px;
+    min-height: 36px;
+  }
+}
+
+.vita-hero-loc {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 15px 26px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(11, 65, 81, 0.22);
+  color: #0b4151 !important;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.1;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 10px 24px -8px rgba(11, 65, 81, 0.24);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.vita-hero-loc:hover {
+  background: #ffffff;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 767px) {
+  .vita-hero-loc {
+    padding: 13px 22px;
+    font-size: 15px;
+  }
+}
+
+/* Fit all 5 items cleanly inside mobile navbar pill (360px+) */
+@media (max-width: 520px) {
+  .vita-navbar {
+    padding: 10px 10px 0 !important;
+  }
+  .vita-navbar_pill {
+    padding: 6px 8px !important;
+    gap: 6px !important;
+  }
+  .vita-navbar_logo-link {
+    padding: 4px 8px !important;
+  }
+  .vita-navbar_logo {
+    height: 22px !important;
+  }
+  .vita-navbar_actions {
+    gap: 5px !important;
+  }
+  .vita-nav-btn-menu {
+    min-width: 36px !important;
+    min-height: 36px !important;
+    width: 36px !important;
+    height: 36px !important;
+    padding: 0 !important;
+  }
+  .vita-nav-btn-loc {
+    min-width: 36px !important;
+    min-height: 36px !important;
+    width: 36px !important;
+    height: 36px !important;
+    padding: 0 !important;
+  }
+  .vita-nav-btn-call,
+  .vita-nav-btn-primary {
+    padding: 8px 10px !important;
+    font-size: 12px !important;
+    gap: 4px !important;
+  }
 }
