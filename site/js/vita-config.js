@@ -2,10 +2,8 @@
    Centre Dentaire VITA — Configuration centralisée (WhatsApp, GA4, RDV)
    ===================================================================== */
 
-// 👉 Collez ici le numéro WhatsApp officiel du cabinet (format 2126XXXXXXXX, sans + ni espaces)
-// Tant que cette variable reste vide (""), les boutons RDV ouvrent la modale de contact sécurisée
-// (Téléphone 05 24 43 49 53, Email, Instagram) et n'ouvrent JAMAIS un faux numéro WhatsApp.
-const VITA_WHATSAPP_NUMBER = "";
+// Numéro WhatsApp officiel du cabinet (format 2126XXXXXXXX, sans + ni espaces)
+const VITA_WHATSAPP_NUMBER = "212661509944";
 
 // 👉 Collez ici votre identifiant Google Analytics 4 (ex: "G-XXXXXXXXXX")
 // Le bandeau cookies (Loi 09-08 / RGPD) et le chargement de GA4 s'activent automatiquement dès qu'un ID est renseigné.
